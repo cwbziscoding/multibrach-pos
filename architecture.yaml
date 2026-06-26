@@ -1,0 +1,96 @@
+Project name: Multibranch POS
+
+System Architecture
+    Database Schemas:
+        Branches (branch_id, products)
+        Users (username, password, role_id, branch_id, created_at, updated_at)
+        Products (name, price, created_at, updated_at)
+        Transactions (name, total_price, username, branch_id, created_at, updated_at)
+    Roles (role_id):
+        0 - Dev (can do everything):
+        1 - Admin (can do everything except database):
+        2 - Manager (can do everything except database and other managers):
+        3 - Cashier (can only make transactions):
+    Backend Services (API):
+        REST API:
+            # Branches
+            - /api/branches/ [GET - get all branches]
+            - /api/branches/ [POST - create new branch]
+            - /api/branches/id [GET - gets specific branch]
+            - /api/branches/id [PATCH - update partially]
+            - /api/branches/id [PUT - update fully]
+            - /api/branches/id [DELETE - remove branch]
+
+            # USER
+            - /api/users/ [GET - get all users]
+            - /api/users/ [POST - create new user]
+            - /api/users/id [GET - gets specific user]
+            - /api/users/id [PATCH - update partially]
+            - /api/users/id [PUT - update fully]
+            - /api/users/id [DELETE - remove user] 
+
+            # Products
+            - /api/products/ [GET - get all products]
+            - /api/products/ [POST - create new product]
+            - /api/products/id [GET - gets specific product]
+            - /api/products/id [PATCH - update partially]
+            - /api/products/id [PUT - update fully]
+            - /api/products/id [DELETE - remove product]
+
+            # Transactions
+            - /api/transactions/ [GET - get all transactions]
+            - /api/transactions/ [POST - create new transaction]
+            - /api/transactions/id [GET - gets specific transaction]
+            - /api/transactions/id [PATCH - update partially]
+            - /api/transactions/id [PUT - update fully]
+            - /api/transactions/id [DELETE - remove transaction]
+        Security:
+            - JWT (JSON Web Tokens):
+                - Authentication:
+                - Authorization:
+            - CORS:
+                - Allow all origins:
+                - Restrict to specific origins:
+                - Restrict by role:
+            - BcryptJS:
+                - Hash passwords:
+                - Compare passwords:
+    Frontend Services (UI):
+        NextJS + TailwindCSS + ShadcnUI:
+            Landing Page:
+                - Directs to Login Page if no account/auth
+            Login Page:
+                - Directs to Dashboard Page if user is logged in
+            Dashboard Page:
+                - Sales Report
+                - Top Selling Products
+            Navigation:
+                - Dashboard
+                - POS
+                - Products
+                - Sales
+                - Reports/Logs
+            POS Page:
+                - Gets the branch and then gets the product from the branch.
+                - Puts item into the cart for pay process.
+            Products Page:
+                - Product management:
+                    - Add product
+                    - Edit product
+                    - Delete product
+            Sales Page:
+                - Sales history:
+                    - View sales history
+                    - Filter sales history
+            Reports Page:
+                - Reports:
+                    - Sales Report
+                    - Top Selling Products
+                    - Low Stock Products
+            Branches Page:
+                - Branch management:
+                    - Add branch
+                    - Edit branch
+                    - Delete branch
+                    - Add Products to Branch
+                    - Edit Employees to Branch
